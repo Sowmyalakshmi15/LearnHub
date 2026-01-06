@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Learning Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+    <h2>LearnHub</h2>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tutorials.html">Tutorials</a></li>
+        <li><a href="projects.html">Projects</a></li>
+
+        <li id="authLink"></li>
+
+        <li>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </li>
+    </ul>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to LearnHub</h1>
+        <p>Learn coding through tutorials and real projects</p>
+        <button onclick="location.href='tutorials.html'">Start Learning</button>
+        <button onclick="location.href='projects.html'">Browse Projects</button>
+    </section>
+
+<script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const authLink = document.getElementById("authLink");
+    function logout() {
+        localStorage.removeItem("user");
+        window.location.href = "login.html";
+    }
+    if (user) {
+        authLink.innerHTML = `<a href="dashboard.html">Dashboard</a>`;
+    } else {
+        authLink.innerHTML = `<a href="login.html">Login</a>`;
+    }
+</script>
+
+
+</body>
+</html>

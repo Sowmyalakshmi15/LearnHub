@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tutorials</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+    <h2>LearnHub</h2>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tutorials.html">Tutorials</a></li>
+        <li><a href="projects.html">Projects</a></li>
+
+        <li id="authLink"></li>
+
+        <li>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </li>
+    </ul>
+    </nav>
+
+    <!-- Tutorials Section -->
+    <section class="content">
+        <h1>Programming Tutorials</h1>
+
+        <!-- Dynamic container -->
+        <div id="tutorialContainer" class="tutorial-grid"></div>
+    </section>
+
+    <script>
+    if (!localStorage.getItem("user")) {
+        window.location.href = "login.html";
+    }
+
+    function logout() {
+        localStorage.removeItem("user");
+        window.location.href = "login.html";
+    }
+        /* Navbar auth logic */
+        const user = JSON.parse(localStorage.getItem("user"));
+        const authLink = document.getElementById("authLink");
+
+        if (user) {
+            authLink.innerHTML = `<a href="dashboard.html">Dashboard</a>`;
+        } else {
+            authLink.innerHTML = `<a href="login.html">Login</a>`;
+        }
+
+        /* Fetch tutorials from backend */
+        fetch("http://localhost:5000/tutorials")
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById("tutorialContainer");
+
+                data.forEach(tutorial => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    card.innerHTML = `
+                        <h3>${tutorial.title}</h3>
+                        <p>Level: ${tutorial.level}</p>
+                        <p>${tutorial.description || ""}</p>
+                        <button>Start Tutorial</button>
+                    `;
+
+                    container.appendChild(card);
+                });
+            });
+    </script>
+
+</body>
+</html>

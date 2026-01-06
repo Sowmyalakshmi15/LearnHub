@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Projects</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->  <!-- Navigation Bar -->
+    <nav class="navbar">
+    <h2>LearnHub</h2>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tutorials.html">Tutorials</a></li>
+        <li><a href="projects.html">Projects</a></li>
+
+        <li id="authLink"></li>
+
+        <li>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </li>
+    </ul>
+    </nav>
+    
+    <section class="content">
+        <h1>Projects</h1>
+
+        <div id="projectContainer" class="tutorial-grid"></div>
+    </section>
+
+    <script>
+        if (!localStorage.getItem("user")) {
+            window.location.href = "login.html";
+        }
+        // Navbar auth logic
+        const user = JSON.parse(localStorage.getItem("user"));
+        const authLink = document.getElementById("authLink");
+
+        function logout() {
+            localStorage.removeItem("user");
+            window.location.href = "login.html";
+        }
+        if (user) {
+            authLink.innerHTML = `<a href="dashboard.html">Dashboard</a>`;
+        } else {
+            authLink.innerHTML = `<a href="login.html">Login</a>`;
+        }
+
+        // Fetch projects from backend
+        fetch("http://localhost:5000/projects")
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById("projectContainer");
+
+                data.forEach(project => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    card.innerHTML = `
+                        <h3>${project.title}</h3>
+                        <p>Level: ${project.level}</p>
+                        <p>${project.tech}</p>
+                        <button>Try Online</button>
+                    `;
+
+                    container.appendChild(card);
+                });
+            });
+    </script>
+
+</body>
+</html>
